@@ -8,7 +8,7 @@
 #include <pxr/base/tf/stringUtils.h>
 #include <pxr/usd/usd/prim.h>
 #include <pxr/usd/usd/stage.h>
-#include <pxr/usd/usd/usdaFileFormat.h>
+#include <pxr/usd/sdf/usdaFileFormat.h>
 #include <pxr/usd/usdGeom/mesh.h>
 
 #include <cstdlib>
@@ -69,7 +69,7 @@ bool UsdStlFileFormat::Read(SdfLayer *layer, const std::string &resolvedPath,
   try {
     stl_reader::ReadStlFile(resolvedPath.c_str(), coords, normals, tris,
                             solids);
-  } catch (std::exception &e) {
+  } catch (const std::exception &) {
     TF_ERROR(STL_CANNOT_READ_STL_FILE, resolvedPath);
     return false;
   }
@@ -122,13 +122,13 @@ bool UsdStlFileFormat::Read(SdfLayer *layer, const std::string &resolvedPath,
 
 bool UsdStlFileFormat::WriteToString(const SdfLayer &layer, std::string *str,
                                      const std::string &comment) const {
-  return SdfFileFormat::FindById(UsdUsdaFileFormatTokens->Id)
+  return SdfFileFormat::FindById(SdfUsdaFileFormatTokens->Id)
       ->WriteToString(layer, str, comment);
 }
 
 bool UsdStlFileFormat::WriteToStream(const SdfSpecHandle &spec,
                                      std::ostream &out, size_t indent) const {
-  return SdfFileFormat::FindById(UsdUsdaFileFormatTokens->Id)
+  return SdfFileFormat::FindById(SdfUsdaFileFormatTokens->Id)
       ->WriteToStream(spec, out, indent);
 }
 

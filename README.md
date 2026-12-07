@@ -20,9 +20,9 @@ This repo contains a [USD](https://openusd.org) [file format plugin](https://gra
 ```
 # Generate the build files
 
-cmake ../usdPly -DCMAKE_INSTALL_PREFIX=/tmp/usdStl -DPXR_CONFIG_CMAKE=~/opt/USD-v22.08-amd64-py39/pxrConfig.cmake
+cmake ../usdStl -DCMAKE_INSTALL_PREFIX=/tmp/usdStl -DPXR_CONFIG_CMAKE=~/opt/USD-v22.08-amd64-py39/pxrConfig.cmake
 
-# Build and test usdPly
+# Build and test usdStl
 
 cmake --build .
 cmake --build . --target test
@@ -37,6 +37,17 @@ cmake --build . --target test
 
 cmake --build . --target install
 ```
+
+### Windows
+
+```
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DPXR_CONFIG_CMAKE=F:/OpenUSD-v26.11.1/pxrConfig.cmake -DCMAKE_INSTALL_PREFIX=F:/usdStl
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+cmake --build build --config Release --target install
+```
+
+To run the plugin outside of the tests, add the USD `lib` and `bin` folders and the Python DLL folder to `PATH`.
 
 ## Running
 

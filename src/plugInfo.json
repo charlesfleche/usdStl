@@ -17,7 +17,7 @@
                     }
                 }
             },
-            "LibraryPath": "../usdStl.so",
+            "LibraryPath": "../usdStl@CMAKE_SHARED_MODULE_SUFFIX@",
             "Name": "usdStlFileFormat",
             "ResourcePath": "resources", 
             "Root": "..", 
